@@ -4,7 +4,7 @@
 
 ## Resumen
 
-**Contexto.** Una aplicación web para móvil con la que quien gestiona la bolsa de empleo de un máster consulta fichas de alumnos, registra ofertas, rondas y solicitudes, y comparte perfiles. Hoy es una **demostración con datos ficticios**, conectada solo en pruebas a un Google Sheet privado mediante un script con clave compartida: **ese puente no vale con datos reales**. El destino previsto es Microsoft con inicio de sesión individual (cómo está hecha y qué se propone: [TECNICO.md](TECNICO.md); decisiones y riesgos: [DECISIONES.md](DECISIONES.md)).
+**Contexto.** Una aplicación web para móvil con la que quien gestiona la bolsa de empleo de un máster consulta fichas de alumnos, registra ofertas, rondas y solicitudes, y comparte perfiles. Hoy es una **demostración con datos ficticios**, conectada solo en pruebas a un Google Sheet privado mediante un script de prueba: **ese puente no vale con datos reales**. El destino previsto es Microsoft con inicio de sesión individual (cómo está hecha y qué se propone: [TECNICO.md](TECNICO.md); decisiones y riesgos: [DECISIONES.md](DECISIONES.md)).
 
 **Datos que manejaría (todos sensibles con personas reales):** nombre, máster, nacionalidad, situación de trabajo en España, experiencia, enlace al CV, notas de entrevista, solicitudes, estado de cada proceso y motivo de descarte.
 
@@ -20,7 +20,7 @@
 6. ★ GitHub Pages es público: ¿dónde se alojaría la web? (SharePoint, Azure Static Web Apps, servidor interno, otro). Respuesta:
 7. ★ ¿Se permite que una aplicación web llame directamente a Microsoft Graph desde el navegador, o debe pasar por un servicio intermedio mantenido por TI? Respuesta:
 8. ★ ¿Qué roles hacen falta? Por ejemplo: **lectura** (ver fichas), **gestión** (registrar ofertas, rondas y solicitudes), **entrevistas** (ver y escribir notas) y **administración**. ¿Quién decide quién tiene cada rol? Respuesta:
-9. ★ ¿Qué debe registrarse: quién consultó una ficha, quién cambió un estado o una nota, quién compartió un perfil y con quién? Hoy la app **no registra nada** (clave compartida). Respuesta:
+9. ★ ¿Qué debe registrarse: quién consultó una ficha, quién cambió un estado o una nota, quién compartió un perfil y con quién? Hoy la app **no registra nada** (el acceso de prueba no tiene identidad personal). Respuesta:
 10. ★ ¿Se permite usar Microsoft Forms para recoger solicitudes de alumnos? ¿Qué cuenta posee el formulario y dónde se guardan las respuestas? Respuesta:
 11. ★ ¿Qué revisión de seguridad independiente hace falta antes de abrirlo a más gente (pruebas de intrusión, revisión de código)? Respuesta:
 

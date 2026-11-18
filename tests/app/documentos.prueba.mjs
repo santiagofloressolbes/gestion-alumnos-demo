@@ -5,6 +5,9 @@
 //   · README: corto (menos de 10 KB), sin referencias a versiones, con «hoja de cálculo» (sin «Sheet»), con sus secciones, enlazando a FUNCIONAMIENTO y REGLAS-MATCH,
 //     y «Quién lee qué» nombra todos los documentos.
 //   · Nada de lo movido se ha perdido (rondas, avisos, borradores y compartir están en FUNCIONAMIENTO) y no quedan cifras ni frases viejas.
+//   · DECISIONES: la cabecera dice la versión de la app; cada fila tiene identificador, tema, decisión, «Por qué» y un estado válido
+//     (Vigente, Pendiente o Sustituida por otra fila que existe); sin tono personal; y ningún documento público lleva el detalle técnico
+//     de las debilidades conocidas (eso se guarda fuera del repositorio).
 // Funciones puras sobre texto: sin navegador.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -138,6 +141,62 @@ console.log('6. Sin cifras ni frases viejas');
   const hallazgos = [];
   for (const [f, t] of Object.entries(todo)) for (const [nombre, re] of viejas) if (re.test(t.replace(/«Fase 3 en curso \(versión 25\)»|decía «[^»]*»|`[^`]*`/g, ''))) hallazgos.push(`${f}: ${nombre}`);
   igual(hallazgos.filter(h => !/DECISIONES\.md: (394|389)|TECNICO\.md: (394|389)/.test(h)), [], 'ningún documento conserva frases o cifras viejas');
+}
+
+console.log('7. DECISIONES: versión al día, filas completas, estados válidos, sin tono personal y sin el detalle de las debilidades');
+{
+  const SECCIONES = ['P', 'M', 'S', 'I', 'O', 'G'];   // P producto, M match, S seguridad, I interfaz, O operación, G gobierno
+  // Cosas que ya no deben aparecer en los documentos públicos (el detalle técnico de las debilidades se guarda fuera del repositorio).
+  const DETALLE = [/sin cifrar/i, /bloquear a todos/i, /Bloqueo como arma/i, /enlaces antiguos del Sheet/i, /clave filtrada/i, /responde[a]? 401/i];
+  const detalleEn = texto => DETALLE.filter(re => re.test(texto)).map(String);
+  // Devuelve la lista de problemas de un texto de DECISIONES.md; vacía si está bien. «version» es la de js/version.js.
+  const revisar = (texto, version) => {
+    const p = [];
+    const cab = /Última actualización: \d{4}-\d{2}-\d{2} \(versión (\d+)\)/.exec(texto);
+    if (!cab) p.push('la cabecera no dice «Última actualización: AAAA-MM-DD (versión N)»');
+    else if (cab[1] !== version) p.push(`la cabecera dice la versión ${cab[1]} y la app es la ${version}`);
+    const TITULOS = ['1. Producto y alcance', '2. Reglas del match', '3. Seguridad y privacidad', '4. Interfaz y accesibilidad', '5. Operación y calidad', '6. Gobierno del proyecto', '7. Puente de prueba y migración a Microsoft', 'Al migrar a Microsoft', 'Antes de usar alumnos reales'];
+    for (const t of TITULOS) if (!texto.split(/\r?\n/).some(l => /^#{2,3} /.test(l) && l.replace(/^#+ /, '').startsWith(t))) p.push(`falta la sección «${t}»`);
+    const filas = texto.split(/\r?\n/).filter(l => /^\| [A-Z]-\d{2} \|/.test(l)).map(l => l.slice(1, -1).split(' | ').map(c => c.trim()));
+    const ids = new Set(filas.map(f => f[0]));
+    if (filas.length < 60) p.push(`solo hay ${filas.length} filas con identificador`);
+    if (ids.size !== filas.length) p.push('hay identificadores repetidos');
+    for (const f of filas) {
+      const [id, tema, decision, porque, estado] = f;
+      if (f.length !== 5) { p.push(`${id}: no tiene 5 columnas (ID, Tema, Decisión, Por qué, Estado), tiene ${f.length}`); continue; }
+      if (!tema || decision.length < 20 || porque.length < 15) p.push(`${id}: le falta tema, decisión o «Por qué»`);
+      const m = /^Sustituida por ([A-Z]-\d{2}) \(v\d+\)$/.exec(estado);
+      if (!/^(Vigente|Pendiente)$/.test(estado) && !m) p.push(`${id}: estado no válido «${estado}»`);
+      if (m && !ids.has(m[1])) p.push(`${id}: está sustituida por ${m[1]}, que no existe`);
+      if (m && m[1] === id) p.push(`${id}: se sustituye a sí misma`);
+    }
+    for (const pref of SECCIONES) {
+      const nums = filas.filter(f => f[0].startsWith(pref + '-')).map(f => +f[0].slice(2));
+      if (!nums.length) p.push(`no hay filas ${pref}-NN`);
+      else if (nums.some((n, i) => n !== i + 1)) p.push(`los ${pref}-NN no van seguidos desde 01`);
+    }
+    // Tercera persona neutra: sin «tu», «mi», «vosotros»… ni «gastos» (otra app). Lo que va entre «» o `` son textos de la app o código: se ignora.
+    const sinCitas = texto.replace(/«[^»]*»/g, '').replace(/`[^`]*`/g, '');
+    const personal = sinCitas.match(/\b(tu|tus|mi|mis|vosotros|nosotros)\b|\bgastos\b/gi);
+    if (personal) p.push(`tono personal o referencia a otra app: ${[...new Set(personal.map(x => x.toLowerCase()))].join(', ')}`);
+    return p;
+  };
+  const real = leer('docs/DECISIONES.md');
+  const VERSION = /VERSION = '(\d+)'/.exec(leer('js/version.js'))[1];
+  igual(revisar(real, VERSION), [], 'DECISIONES.md pasa todas las revisiones');
+  chk(real.includes(`(versión ${VERSION})`), `la cabecera dice la versión de la app (${VERSION})`);
+  for (const f of ['docs/DECISIONES.md', 'docs/TECNICO.md', 'docs/VISIBILIDAD-REPO.md', 'docs/PREGUNTAS-TI.md']) igual(detalleEn(leer(f)), [], `${f}: sin el detalle técnico de las debilidades`);
+  // El detector funciona: cada estropicio salta.
+  const rompe = (de, a, t) => chk(real.includes(de) && revisar(real.replace(de, a), VERSION).length > 0, 'salta: ' + t);
+  rompe(`(versión ${VERSION})`, '(versión 29)', 'la cabecera con otra versión');
+  rompe('| Vigente |', '| Quizá |', 'un estado inventado');
+  rompe('| Sustituida por M-02 (v25) |', '| Sustituida por M-99 (v25) |', 'sustituida por una fila que no existe');
+  rompe('| P-02 |', '| P-01 |', 'un identificador repetido');
+  rompe('| Pendiente |', '| Vigente | Sobra |', 'una fila con seis columnas');
+  rompe('Coherencia visual con otra app del mismo responsable', 'Coherencia con tu app de gastos', 'tono personal («tu app de gastos»)');
+  rompe('## 6. Gobierno del proyecto', '## 6. Otro título', 'una sección que falta');
+  chk(detalleEn(real + '\nLa clave se guarda sin cifrar en el móvil.').length > 0, 'salta: el detalle de una debilidad («sin cifrar»)');
+  chk(detalleEn(real + '\nCualquiera puede bloquear a todos 15 minutos.').length > 0, 'salta: el detalle de otra debilidad («bloquear a todos»)');
 }
 
 console.log(`\n${ok} bien, ${mal} mal`);

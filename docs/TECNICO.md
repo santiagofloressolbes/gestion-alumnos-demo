@@ -209,16 +209,16 @@ Cada valor escrito se guarda como **texto plano** (formato de celda texto). Si u
 Todos son aceptables **solo porque los datos son ficticios**.
 
 1. **Cuenta personal de Google.** El script se ejecuta con una cuenta de Gmail personal. Con alumnos reales choca previsiblemente con la política de datos de la escuela y con el RGPD.
-2. **Clave única compartida.** No distingue personas, no se puede retirar a una sola, y **no deja registro de quién leyó o escribió qué**.
-3. **Clave en el teléfono sin cifrar** (`localStorage`). Quien use ese teléfono desbloqueado puede usar la app. Un teléfono perdido obliga a cambiar la clave.
-4. **Bloqueo como arma.** La dirección del script es pública: cualquiera que la conozca puede bloquear el acceso 15 minutos con claves malas.
+2. **Acceso con una clave común.** No hay identidad personal ni registro de quién leyó o escribió qué.
+3. **Acceso y secretos del puente de prueba.** La forma de guardar y proteger la clave en el teléfono es la de un puente de prueba y se sustituye por completo en la migración. El detalle técnico se mantiene fuera del repositorio.
+4. **Protección frente a intentos repetidos.** La del puente de prueba es básica y no es la que se usaría con datos reales. El detalle técnico se mantiene fuera del repositorio.
 5. **Notas de entrevista.** Son valoraciones sobre personas: datos sensibles aunque los nombres sean ficticios. No escribir nada real.
-6. **El script crea filas** en la hoja Ofertas y en las de rondas, solicitudes e historial (antes solo escribía dos celdas). Hay que hacer copia de seguridad del Sheet antes de usarlo.
+6. **El script escribe en varias hojas** (Ofertas, rondas, solicitudes e historial; antes solo dos celdas). Hay que hacer copia de seguridad del Sheet antes de usarlo.
 7. **CV y fotos.** La clave no los protege: sus enlaces tendrían que ser privados.
    - **Solicitudes y descartes.** Quién fue descartado y por qué (por ejemplo, "Permiso de trabajo") es más sensible que una nota de entrevista. Hoy lo ve cualquiera con la clave. Con datos reales exigiría permisos por rol y revisión de protección de datos (ver 10.4).
 8. **Sin historial propio de cambios.** Si algo se pisa por error, solo sirve el historial de versiones de Google Sheets.
-9. **Historial de Git.** Siguen escritos en él tres enlaces antiguos del Sheet cuando estuvo publicado. Ya no funcionan (Google responde 401) y la clave y la dirección del script nunca estuvieron en el repositorio. Se decidió no reescribir el historial.
-10. **CSP en una etiqueta `<meta>`.** Es una limitación de GitHub Pages: no se pueden poner cabeceras HTTP. Una etiqueta meta no puede imponer, por ejemplo, `frame-ancestors`.
+9. **Historial de Git.** Se decidió no reescribirlo. Una prueba vigila que no haya claves ni direcciones reales en el repositorio; si apareciera una clave real, se cambia la clave.
+10. **Cabeceras de seguridad.** GitHub Pages no permite configurar cabeceras HTTP; con datos reales se pondrían en el alojamiento que decida la organización (ver §10).
 11. **Sin conexión, en modo script, no se ven datos** (por diseño: no se guardan en el teléfono). Solo la demo funciona sin conexión.
 12. **La primera petición tras un rato sin usar** el script puede tardar 1 a 3 segundos. En un iPhone, además, la primera petición tras un rato quieto puede perderse sin llegar a Google: la app la repite sola una vez (ver §3). No se ha podido reproducir en el simulador; la causa más probable es una conexión "dormida" y se comprueba a mano en el iPhone.
 13. **Compartir perfiles.** El texto sale de la app (menú de compartir o portapapeles) y **ya no se puede recuperar ni controlar**: quien lo recibe puede reenviarlo. **La app no guarda un registro de lo compartido** (quién, qué perfiles, cuándo, a quién): registrarlo exigiría escribir en el Sheet, y se decidió no hacerlo en este paquete. **Requisito previo a usar datos reales**, junto con el consentimiento de cada persona (ver 10.4). Mitigaciones actuales: vista previa obligatoria, datos sensibles desmarcados y avisados, máximo de 10 perfiles y nunca notas, historial ni descartes.

@@ -10,7 +10,7 @@
 
 - El repositorio es **público** y la app se sirve con **GitHub Pages**, que es público.
 - Todo lo que contiene es **ficticio**: personas, empresas, ofertas y enlaces (`example.com`). No hay claves ni direcciones de un script real en el código (una prueba lo vigila: `tests/app/sin-secretos.prueba.mjs`).
-- La dirección del script de Google y la clave **solo se guardan en el móvil de quien conecta la app** (en `localStorage`), nunca en el repositorio.
+- La dirección del script de Google y la clave **solo se guardan en el móvil de quien conecta la app**, nunca en el repositorio.
 - Los datos reales **no se pueden usar** con este montaje ni siendo el repositorio privado: ver «Antes de usar alumnos reales» en `DECISIONES.md`. Esta decisión de visibilidad trata solo del montaje de demostración.
 
 ## 2. Resumen de las dos opciones
@@ -34,7 +34,7 @@
 - [ ] Que el repositorio contenga **solo datos ficticios**: la prueba `importar-demo-ampliada.prueba.mjs` comprueba que los CSV de ejemplo no llevan correos, teléfonos ni enlaces que no sean `example.com`.
 - [ ] Que **no haya claves ni direcciones de script reales** en ningún archivo: `sin-secretos.prueba.mjs` recorre todos los archivos del repositorio. Se ejecuta con `npm test`, antes de cada subida.
 - [ ] Que los documentos no tengan nombres reales de personas ni enlaces internos (revisión de la v29; vuelve a hacerla cuando se añada algo).
-- [ ] Que el **historial de Git** no contenga nada sensible. Hoy contiene tres enlaces antiguos de un Sheet que estuvo publicado; ya no funcionan (Google responde 401). El historial no se reescribe (decisión registrada en `DECISIONES.md`). Si apareciera una clave real en él, habría que **cambiar la clave** (Propiedades del script), no solo borrar el archivo.
+- [ ] Que el **historial de Git** no contenga nada sensible. El historial no se reescribe (decisión registrada en `DECISIONES.md`). Si apareciera una clave real en él, habría que **cambiar la clave** (Propiedades del script), no solo borrar el archivo.
 - [ ] Que el aviso «Proyecto personal de demostración. No afiliado a LaLiga…» siga en el README, en los documentos y en la propia app.
 - [ ] Recordar que los nombres de los 14 programas son los de la escuela: se usan solo para que los datos de ejemplo se parezcan a los reales, con el aviso de «no afiliado».
 
@@ -74,7 +74,7 @@ La app se instala desde Safari («Añadir a pantalla de inicio») y funciona gra
 
 - [ ] **Quién tiene copias:** hacer el repositorio privado **no borra** los *forks*, clones ni copias que ya existan, ni lo que haya guardado un buscador o un archivo web. Mirar en GitHub si hay *forks* y estrellas.
 - [ ] **El historial de Git** (ver sección 3). Sigue siendo accesible para quien ya lo tenga.
-- [ ] **El script de Google:** su dirección es pública por diseño (cualquiera que la conozca puede llamarlo; solo la clave protege). No depende de la visibilidad del repositorio. Si se sospecha que la clave se conoce, cambiarla en las propiedades del script.
+- [ ] **El script de Google:** no depende de la visibilidad del repositorio. Si se sospecha que la clave se conoce, cambiarla en las propiedades del script.
 - [ ] **La política de seguridad de `index.html`** (qué dominios puede contactar la app) y que en el código solo estén `script.google.com` y `script.googleusercontent.com`.
 - [ ] **Los documentos** (`README.md` y `docs/`): que no prometan una dirección pública que dejaría de existir, y que describan bien dónde está alojada la app.
 - [ ] **Datos reales:** ni A ni B los hacen aptos. Para usar alumnos reales, el camino está en `DECISIONES.md` («Al migrar a Microsoft» y «Antes de usar alumnos reales»).
