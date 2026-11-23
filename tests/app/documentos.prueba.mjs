@@ -199,5 +199,32 @@ console.log('7. DECISIONES: versión al día, filas completas, estados válidos,
   chk(detalleEn(real + '\nCualquiera puede bloquear a todos 15 minutos.').length > 0, 'salta: el detalle de otra debilidad («bloquear a todos»)');
 }
 
+// 8. Los números y el detalle del acceso con clave no están en los documentos públicos (se guardan fuera del repositorio).
+console.log('8. Documentos públicos: sin cifras ni detalle del bloqueo y de la clave compartida');
+{
+  const ACCESO = [/usan la misma clave/i, /clave es una para todos/i, /5 fallos/i, /5 claves malas/i, /5 intentos/i, /15 minutos/i, /también (con|a) la clave buena/i];
+  const NUMERO_CLAVE = /16 caracteres/i; // la GUIA lo conserva a propósito: quien configura necesita el mínimo
+  const acceso = (texto, conNumero) => [...ACCESO, ...(conNumero ? [NUMERO_CLAVE] : [])].filter(re => re.test(texto)).map(String);
+  const DOCS = [
+    ['README.md', true],
+    ['docs/DECISIONES.md', true],
+    ['docs/TECNICO.md', true],
+    ['docs/apps-script/GUIA.md', false]
+  ];
+  for (const [f, conNumero] of DOCS) igual(acceso(leer(f), conNumero), [], `${f}: sin cifras ni detalle del acceso con clave`);
+  const guia = leer('docs/apps-script/GUIA.md');
+  chk(/si el acceso se bloquea temporalmente, espera unos minutos/i.test(guia) && guia.includes('`desbloquear`'), 'la GUIA conserva la instrucción útil para desbloquear, en neutro');
+  chk(/Se ha perdido un móvil/.test(guia), 'la GUIA explica qué hacer si se pierde un móvil');
+  chk(/avisa a quien administra la app/i.test(leer('README.md')), 'el README dice a quién avisar si se pierde un móvil');
+  // El detector funciona: cada frase prohibida salta, en cada familia.
+  const base = leer('docs/TECNICO.md');
+  chk(acceso(base + '\nCinco claves malas: 5 claves malas seguidas bloquean.', true).length > 0, 'salta: «5 claves malas»');
+  chk(acceso(base + '\nSe bloquea 15 minutos.', true).length > 0, 'salta: «15 minutos»');
+  chk(acceso(base + '\nHoy todas las personas usan la misma clave.', true).length > 0, 'salta: «usan la misma clave»');
+  chk(acceso(base + '\nLa clave tiene 16 caracteres.', true).length > 0, 'salta: «16 caracteres» donde no debe estar');
+  chk(acceso(guia + '\nSon 5 fallos seguidos, también con la clave buena.', false).length > 0, 'salta: «5 fallos» y «también con la clave buena» en la GUIA');
+  chk(acceso(guia + '\nAl menos 16 caracteres.', false).length === 0, 'la GUIA puede seguir diciendo «16 caracteres»');
+}
+
 console.log(`\n${ok} bien, ${mal} mal`);
 process.exit(mal ? 1 : 0);

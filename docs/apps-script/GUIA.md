@@ -55,7 +55,9 @@ El script es un "portero" que vive dentro de tu Google Sheet de prueba. La app l
 
 **Cambiar la clave.** Configuración del proyecto, Propiedades del script, edita el valor de `CLAVE` y guarda. Después, en la app: "Olvidar acceso" y vuelve a entrar con la nueva.
 
-**Me he bloqueado** (5 fallos seguidos bloquean 15 minutos, también con la clave buena). Espera 15 minutos, o en el editor elige la función `desbloquear` y pulsa "Ejecutar".
+**Se ha perdido un móvil.** Cambia la clave como se explica arriba. Con la clave nueva, el móvil perdido deja de entrar. En los demás móviles, "Olvidar acceso" y entra con la nueva.
+
+**Me he bloqueado.** Si el acceso se bloquea temporalmente, espera unos minutos o, en el editor, elige la función `desbloquear` y pulsa "Ejecutar".
 
 **Actualizar el código del script.** Pega el nuevo `Code.gs`, guarda y pulsa Implementar, Gestionar implementaciones, el lápiz, y en "Versión" elige **"Nueva versión"**, Implementar. **No crees una implementación nueva:** cambiaría la dirección y la app dejaría de encontrarla.
 
@@ -66,7 +68,7 @@ El script es un "portero" que vive dentro de tu Google Sheet de prueba. La app l
 | Código | Qué significa | Qué hacer |
 |---|---|---|
 | `clave` | La clave no es correcta. | Revisa que la escribas igual que en las Propiedades. |
-| `bloqueado` | Demasiados intentos fallidos. | Espera 15 minutos o ejecuta `desbloquear`. |
+| `bloqueado` | Demasiados intentos fallidos. | Espera unos minutos o ejecuta `desbloquear`. |
 | `config` | Falta la propiedad `CLAVE` o tiene menos de 16 caracteres. | Paso 4. |
 | `hoja` / `columna` | Falta una hoja o una columna (por ejemplo, la han renombrado). | Devuelve el nombre original. |
 | `no-encontrado` / `id-duplicado` | El ID no existe o está repetido en la hoja (la respuesta dice si es el alumno, la oferta, la ronda o la solicitud). | Revisa la columna de ID de esa hoja. |

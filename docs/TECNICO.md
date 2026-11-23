@@ -191,8 +191,8 @@ Cada valor escrito se guarda como **texto plano** (formato de celda texto). Si u
 
 | Medida | Dónde |
 |---|---|
-| **Clave de al menos 16 caracteres**, guardada en las Propiedades del script; el script se niega a funcionar con una más corta. | `Code.gs` |
-| **Bloqueo:** 5 claves malas seguidas bloquean 15 minutos (también a la clave buena). | `Code.gs` |
+| **Clave larga**, guardada en las Propiedades del script; el script se niega a funcionar con una demasiado corta. | `Code.gs` |
+| **Bloqueo temporal** tras varios intentos fallidos seguidos. | `Code.gs` |
 | **Ningún secreto en el repositorio:** ni la clave ni la dirección del script. `Code.gs` público es una plantilla; cualquier otro `Code.gs` está en `.gitignore`. | Repo |
 | **Política de seguridad del contenido (CSP)** en `index.html`: solo código de la propia web; las únicas conexiones externas permitidas son `script.google.com` y `script.googleusercontent.com`; imágenes solo de la propia web o incrustadas (`img-src 'self' data:`: una foto por https de otro sitio no se carga y se ven las iniciales); sin formularios hacia fuera. | `index.html` |
 | **Ningún `innerHTML` ni estilos en línea:** todo texto de los datos se escribe como texto. Un valor con código HTML no se ejecuta. | Todo `js/` |

@@ -44,7 +44,7 @@ Esto está pensado para crecer por partes. Aún no hay:
 - **Decidir por ti:** "Alumnos que encajan" solo ordena y explica; no descarta a nadie ni envía nada a las empresas.
 - **Enviar correos:** los borradores se copian o se abren en tu app de correo; la app no envía nada ni guarda qué se mandó.
 - **Anotar lo que se comparte:** la app no apunta quién compartió qué perfil ni con quién. Es un requisito antes de usar datos reales (ver [DECISIONES.md](docs/DECISIONES.md)).
-- **Inicio de sesión personal:** hoy todas las personas autorizadas usan la misma clave.
+- **Inicio de sesión personal:** pendiente; hoy el acceso es de prueba.
 - **Crear, borrar o mover alumnos** desde la app. Eso se hace en la hoja de cálculo.
 - **Fotos reales:** solo hay círculos con las iniciales.
 - **Funcionar sin conexión con datos reales:** sin internet solo se puede ver la demo.
@@ -68,7 +68,7 @@ Al abrir la app por primera vez, se elige una de las dos:
 - **Solo datos de prueba.** No uses esta app con alumnos reales ni escribas información real en ella.
 - **Es una demostración personal.** No es una app oficial ni está afiliada a LaLiga ni a LaLiga Business School. No lleva sus logos ni sus nombres comerciales.
 - **No es privada por sí sola:** la página es pública, pero sin la clave no se ve ningún dato. Aun así, nada de lo que hay detrás está preparado para datos reales.
-- **La clave es una para todos.** Si se pierde un móvil, hay que cambiar la clave. Quien administra la hoja de cálculo sabe cómo (está explicado en la guía).
+- **Acceso de prueba.** Si se pierde un móvil, avisa a quien administra la app.
 - **Lo que compartes sale de la app.** Al enviar o copiar un perfil, el texto ya no se controla (quien lo recibe puede reenviarlo) y la app no deja registro. Con datos reales haría falta el permiso de cada persona y un registro de lo compartido.
 - **Los datos de los alumnos no se guardan en el teléfono.** Se piden cada vez y solo se muestran. En el teléfono solo quedan la dirección y la clave del acceso y tus ajustes (firma, umbrales y avisos silenciados). Lo que escribes en un formulario tampoco se guarda hasta que pulsas Guardar.
 - Para usarla con datos reales habría que montarla de nuevo dentro de la organización, con inicio de sesión personal, protección de datos y la aprobación del equipo de informática. Todo eso está explicado en el documento técnico.
